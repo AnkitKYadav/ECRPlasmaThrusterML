@@ -1,228 +1,253 @@
-\thrust_project>python run_all.py
+t\thrust_project>python run_all.py
 ===========================================================================
  CEPS THRUSTER: 168-PIPELINE NEURAL ARCHITECTURE SEARCH (NAS)
 ===========================================================================
 
->>> STEP 1/4: Hexa-Pipeline Physics Extraction
-Extracting 6 Physical Ground Truths...
+>>> STEP 1/5: Hexa-Pipeline Physics Extraction
 
+--- HEXA-PIPELINE PHYSICS EXTRACTION ---
 [0.20 mTorr] M3/M6 Geometric Anchor  : z =  0.00 cm | ne = 4.97e+17 m^-3 | Te = 7.33 eV
 [0.20 mTorr] M4/M5 Thermodynamic Anchor: z =  8.00 cm | ne = 5.64e+16 m^-3 | Te = 29.46 eV | Local Mach = 1.031
-
 [0.30 mTorr] M3/M6 Geometric Anchor  : z =  0.00 cm | ne = 8.39e+17 m^-3 | Te = 6.31 eV
 [0.30 mTorr] M4/M5 Thermodynamic Anchor: z = -1.50 cm | ne = 3.69e+17 m^-3 | Te = 15.89 eV | Local Mach = 1.772
-
 [0.50 mTorr] M3/M6 Geometric Anchor  : z =  0.00 cm | ne = 1.37e+18 m^-3 | Te = 6.17 eV
 [0.50 mTorr] M4/M5 Thermodynamic Anchor: z = -2.50 cm | ne = 1.16e+18 m^-3 | Te = 24.45 eV | Local Mach = 2.289
-
 [0.75 mTorr] M3/M6 Geometric Anchor  : z =  0.00 cm | ne = 9.94e+17 m^-3 | Te = 6.05 eV
 [0.75 mTorr] M4/M5 Thermodynamic Anchor: z =  0.50 cm | ne = 7.58e+17 m^-3 | Te = 8.00 eV | Local Mach = 3.992
-
 [1.00 mTorr] M3/M6 Geometric Anchor  : z =  0.00 cm | ne = 2.55e+18 m^-3 | Te = 4.91 eV
 [1.00 mTorr] M4/M5 Thermodynamic Anchor: z = -3.00 cm | ne = 1.38e+18 m^-3 | Te = 17.35 eV | Local Mach = 2.847
-
 ✓ dataset.csv generated.
-    [Completed in 1.61s]
+    [Completed in 2.71s]
 
->>> STEP 2/4: Data Visualization Matrix
-Generating Visualizations...
-    [Completed in 10.64s]
+>>> STEP 2/5: Data Visualization Matrix
 
->>> STEP 3/4: The 168-Pipeline Neural Architecture Search
+--- DATA VISUALIZATION MATRIX ---
+✓ Matrices generated.
+    [Completed in 11.47s]
+
+>>> STEP 3/5: The 168-Pipeline Neural Architecture Search
 
 === THE 168-PIPELINE ARCHITECTURE SEARCH ===
 
 Evaluating Target: M1_Bohm
   [Direct] LR               R²:  0.5593
-  [Direct] RF               R²:  0.3444
+  [Direct] RF               R²:  0.3443
   [Direct] GBM              R²:  0.3618
-  [Direct] MLP              R²:  0.2308
+  [Direct] MLP              R²:  0.3412
   [MTL] LR                  R²:  0.5593
-  [MTL] RF                  R²:  0.3444
+  [MTL] RF                  R²:  0.3443
   [MTL] GBM                 R²:  0.3618
-  [MTL] MLP                 R²:  0.2308
-  [Formula] LR              R²:  0.1154
+  [MTL] MLP                 R²:  0.3412
+  [Formula] LR              R²:  0.1158
   [Formula] RF              R²:  0.3830
   [Formula] GBM             R²:  0.3574
   [Formula] MLP             R²:  0.3897
   [Cascade] LR -> LR        R²:  0.5593
-  [Cascade] LR -> RF        R²:  0.4293
-  [Cascade] LR -> GBM       R²:  0.3298
-  [Cascade] LR -> MLP       R²:  0.2572
+  [Cascade] LR -> RF        R²:  0.4291
+  [Cascade] LR -> GBM       R²:  0.3313
+  [Cascade] LR -> MLP       R²:  0.5180
   [Cascade] RF -> LR        R²:  0.1495
-  [Cascade] RF -> RF        R²:  0.3772
-  [Cascade] RF -> GBM       R²:  0.3912
-  [Cascade] RF -> MLP       R²:  0.0430
+  [Cascade] RF -> RF        R²:  0.3843
+  [Cascade] RF -> GBM       R²:  0.3916
+  [Cascade] RF -> MLP       R²:  0.1596
   [Cascade] GBM -> LR       R²:  0.0808
-  [Cascade] GBM -> RF       R²:  0.3242
-  [Cascade] GBM -> GBM      R²:  0.2931
-  [Cascade] GBM -> MLP      R²: -0.0648
+  [Cascade] GBM -> RF       R²:  0.3296
+  [Cascade] GBM -> GBM      R²:  0.2936
+  [Cascade] GBM -> MLP      R²:  0.0853
   [Cascade] MLP -> LR       R²:  0.5066
-  [Cascade] MLP -> RF       R²:  0.4664
-  [Cascade] MLP -> GBM      R²:  0.5570
-  [Cascade] MLP -> MLP      R²:  0.2912
-  >>> WINNER FOR M1_Bohm: [Direct] LR (R²: 0.5593)
+  [Cascade] MLP -> RF       R²:  0.4675
+  [Cascade] MLP -> GBM      R²:  0.5583
+  [Cascade] MLP -> MLP      R²:  0.4757
+  >>> WINNER FOR M1_Bohm: [Cascade] LR -> LR (R²: 0.5593)
 
 Evaluating Target: M2_Kinetic_Naive
   [Direct] LR               R²:  0.2709
-  [Direct] RF               R²: -0.4381
+  [Direct] RF               R²: -0.4371
   [Direct] GBM              R²: -0.4300
-  [Direct] MLP              R²: -0.1587
+  [Direct] MLP              R²: -0.1490
   [MTL] LR                  R²:  0.2709
-  [MTL] RF                  R²: -0.4381
+  [MTL] RF                  R²: -0.4371
   [MTL] GBM                 R²: -0.4300
-  [MTL] MLP                 R²: -0.1587
+  [MTL] MLP                 R²: -0.1490
   [Formula] LR              R²: -0.7928
   [Formula] RF              R²: -0.8362
   [Formula] GBM             R²: -0.8079
   [Formula] MLP             R²: -0.8513
   [Cascade] LR -> LR        R²:  0.2709
-  [Cascade] LR -> RF        R²: -0.1920
-  [Cascade] LR -> GBM       R²: -0.0683
-  [Cascade] LR -> MLP       R²: -40.2891
+  [Cascade] LR -> RF        R²: -0.1798
+  [Cascade] LR -> GBM       R²: -0.0682
+  [Cascade] LR -> MLP       R²: -16.8056
   [Cascade] RF -> LR        R²: -0.6668
-  [Cascade] RF -> RF        R²: -0.4687
+  [Cascade] RF -> RF        R²: -0.4635
   [Cascade] RF -> GBM       R²: -0.4306
-  [Cascade] RF -> MLP       R²: -0.3873
+  [Cascade] RF -> MLP       R²: -0.4984
   [Cascade] GBM -> LR       R²: -0.7901
-  [Cascade] GBM -> RF       R²: -0.5191
+  [Cascade] GBM -> RF       R²: -0.5137
   [Cascade] GBM -> GBM      R²: -0.4695
-  [Cascade] GBM -> MLP      R²: -0.4824
+  [Cascade] GBM -> MLP      R²: -0.5901
   [Cascade] MLP -> LR       R²:  0.0861
-  [Cascade] MLP -> RF       R²: -0.2811
-  [Cascade] MLP -> GBM      R²: -0.2078
-  [Cascade] MLP -> MLP      R²: -1.2769
-  >>> WINNER FOR M2_Kinetic_Naive: [Cascade] LR -> LR (R²: 0.2709)
+  [Cascade] MLP -> RF       R²: -0.2825
+  [Cascade] MLP -> GBM      R²: -0.2074
+  [Cascade] MLP -> MLP      R²: -0.4325
+  >>> WINNER FOR M2_Kinetic_Naive: [Direct] LR (R²: 0.2709)
 
 Evaluating Target: M3_MassConserved
   [Direct] LR               R²:  0.1043
-  [Direct] RF               R²: -0.5801
+  [Direct] RF               R²: -0.5806
   [Direct] GBM              R²: -0.5756
-  [Direct] MLP              R²: -1.2340
+  [Direct] MLP              R²: -0.8372
   [MTL] LR                  R²:  0.1043
-  [MTL] RF                  R²: -0.5801
+  [MTL] RF                  R²: -0.5806
   [MTL] GBM                 R²: -0.5756
-  [MTL] MLP                 R²: -1.2340
+  [MTL] MLP                 R²: -0.8372
   [Formula] LR              R²: -0.0048
   [Formula] RF              R²: -0.3323
   [Formula] GBM             R²: -0.5107
   [Formula] MLP             R²: -0.0024
   [Cascade] LR -> LR        R²:  0.1043
-  [Cascade] LR -> RF        R²: -0.3720
-  [Cascade] LR -> GBM       R²: -0.3682
-  [Cascade] LR -> MLP       R²: -27.6316
+  [Cascade] LR -> RF        R²: -0.3670
+  [Cascade] LR -> GBM       R²: -0.3677
+  [Cascade] LR -> MLP       R²: -7.8347
   [Cascade] RF -> LR        R²: -0.1287
-  [Cascade] RF -> RF        R²: -0.4868
-  [Cascade] RF -> GBM       R²: -0.5502
-  [Cascade] RF -> MLP       R²: -1.0965
+  [Cascade] RF -> RF        R²: -0.4919
+  [Cascade] RF -> GBM       R²: -0.5523
+  [Cascade] RF -> MLP       R²: -0.7015
   [Cascade] GBM -> LR       R²: -0.1361
-  [Cascade] GBM -> RF       R²: -0.4888
-  [Cascade] GBM -> GBM      R²: -0.5636
-  [Cascade] GBM -> MLP      R²: -1.0013
+  [Cascade] GBM -> RF       R²: -0.4978
+  [Cascade] GBM -> GBM      R²: -0.5662
+  [Cascade] GBM -> MLP      R²: -0.6790
   [Cascade] MLP -> LR       R²: -0.0996
-  [Cascade] MLP -> RF       R²: -0.3983
-  [Cascade] MLP -> GBM      R²: -0.4622
-  [Cascade] MLP -> MLP      R²: -1.7843
+  [Cascade] MLP -> RF       R²: -0.3875
+  [Cascade] MLP -> GBM      R²: -0.4614
+  [Cascade] MLP -> MLP      R²: -1.0385
   >>> WINNER FOR M3_MassConserved: [Direct] LR (R²: 0.1043)
 
 Evaluating Target: M4_DynamicSonic
   [Direct] LR               R²: -0.6140
   [Direct] RF               R²: -1.1981
   [Direct] GBM              R²: -1.1864
-  [Direct] MLP              R²: -1.1326
+  [Direct] MLP              R²: -1.3278
   [MTL] LR                  R²: -0.6140
   [MTL] RF                  R²: -1.1981
   [MTL] GBM                 R²: -1.1864
-  [MTL] MLP                 R²: -1.1326
+  [MTL] MLP                 R²: -1.3278
   [Formula] LR              R²: -0.7018
   [Formula] RF              R²: -0.6641
   [Formula] GBM             R²: -1.6666
   [Formula] MLP             R²: -0.6768
   [Cascade] LR -> LR        R²: -0.6140
-  [Cascade] LR -> RF        R²: -1.1510
-  [Cascade] LR -> GBM       R²: -1.1700
-  [Cascade] LR -> MLP       R²: -0.9005
+  [Cascade] LR -> RF        R²: -1.1383
+  [Cascade] LR -> GBM       R²: -1.1585
+  [Cascade] LR -> MLP       R²: -1.0563
   [Cascade] RF -> LR        R²: -0.9135
-  [Cascade] RF -> RF        R²: -1.1722
-  [Cascade] RF -> GBM       R²: -1.1676
-  [Cascade] RF -> MLP       R²: -1.3649
+  [Cascade] RF -> RF        R²: -1.1702
+  [Cascade] RF -> GBM       R²: -1.1653
+  [Cascade] RF -> MLP       R²: -1.3497
   [Cascade] GBM -> LR       R²: -0.9421
-  [Cascade] GBM -> RF       R²: -1.1784
-  [Cascade] GBM -> GBM      R²: -1.1722
-  [Cascade] GBM -> MLP      R²: -1.3490
+  [Cascade] GBM -> RF       R²: -1.1760
+  [Cascade] GBM -> GBM      R²: -1.1697
+  [Cascade] GBM -> MLP      R²: -1.3334
   [Cascade] MLP -> LR       R²: -0.7085
-  [Cascade] MLP -> RF       R²: -1.1715
-  [Cascade] MLP -> GBM      R²: -1.1721
-  [Cascade] MLP -> MLP      R²: -1.8416
+  [Cascade] MLP -> RF       R²: -1.1623
+  [Cascade] MLP -> GBM      R²: -1.1616
+  [Cascade] MLP -> MLP      R²: -2.0447
   >>> WINNER FOR M4_DynamicSonic: [Direct] LR (R²: -0.6140)
 
 Evaluating Target: M5_Fluid_Dyn
   [Direct] LR               R²: -0.5280
-  [Direct] RF               R²: -1.3097
+  [Direct] RF               R²: -1.3095
   [Direct] GBM              R²: -1.2907
-  [Direct] MLP              R²: -1.0058
+  [Direct] MLP              R²: -1.2725
   [MTL] LR                  R²: -0.5280
-  [MTL] RF                  R²: -1.3097
+  [MTL] RF                  R²: -1.3095
   [MTL] GBM                 R²: -1.2907
-  [MTL] MLP                 R²: -1.0058
+  [MTL] MLP                 R²: -1.2725
   [Formula] LR              R²: -0.7438
   [Formula] RF              R²: -3.4180
   [Formula] GBM             R²: -4.1860
   [Formula] MLP             R²: -0.6883
   [Cascade] LR -> LR        R²: -0.5280
-  [Cascade] LR -> RF        R²: -1.3025
-  [Cascade] LR -> GBM       R²: -1.2774
-  [Cascade] LR -> MLP       R²: -1.1526
+  [Cascade] LR -> RF        R²: -1.3010
+  [Cascade] LR -> GBM       R²: -1.2821
+  [Cascade] LR -> MLP       R²: -1.1447
   [Cascade] RF -> LR        R²: -0.7849
   [Cascade] RF -> RF        R²: -1.3113
-  [Cascade] RF -> GBM       R²: -1.2862
-  [Cascade] RF -> MLP       R²: -1.5267
+  [Cascade] RF -> GBM       R²: -1.2903
+  [Cascade] RF -> MLP       R²: -1.4472
   [Cascade] GBM -> LR       R²: -0.8111
-  [Cascade] GBM -> RF       R²: -1.3089
-  [Cascade] GBM -> GBM      R²: -1.2843
-  [Cascade] GBM -> MLP      R²: -1.5100
+  [Cascade] GBM -> RF       R²: -1.3084
+  [Cascade] GBM -> GBM      R²: -1.2879
+  [Cascade] GBM -> MLP      R²: -1.4403
   [Cascade] MLP -> LR       R²: -0.5852
-  [Cascade] MLP -> RF       R²: -1.3143
-  [Cascade] MLP -> GBM      R²: -1.2894
-  [Cascade] MLP -> MLP      R²: -2.6632
+  [Cascade] MLP -> RF       R²: -1.3217
+  [Cascade] MLP -> GBM      R²: -1.2930
+  [Cascade] MLP -> MLP      R²: -2.5243
   >>> WINNER FOR M5_Fluid_Dyn: [Direct] LR (R²: -0.5280)
 
 Evaluating Target: M6_Fluid_z0
   [Direct] LR               R²:  0.1678
-  [Direct] RF               R²: -0.6161
+  [Direct] RF               R²: -0.6174
   [Direct] GBM              R²: -0.6135
-  [Direct] MLP              R²: -0.5481
+  [Direct] MLP              R²: -0.1380
   [MTL] LR                  R²:  0.1678
-  [MTL] RF                  R²: -0.6161
+  [MTL] RF                  R²: -0.6174
   [MTL] GBM                 R²: -0.6135
-  [MTL] MLP                 R²: -0.5481
+  [MTL] MLP                 R²: -0.1380
   [Formula] LR              R²: -0.5637
   [Formula] RF              R²: -0.4977
   [Formula] GBM             R²: -0.5625
   [Formula] MLP             R²: -0.2287
   [Cascade] LR -> LR        R²:  0.1678
-  [Cascade] LR -> RF        R²: -0.4218
-  [Cascade] LR -> GBM       R²: -0.3574
-  [Cascade] LR -> MLP       R²: -15.3758
+  [Cascade] LR -> RF        R²: -0.4332
+  [Cascade] LR -> GBM       R²: -0.3516
+  [Cascade] LR -> MLP       R²: -2.9853
   [Cascade] RF -> LR        R²:  0.1345
-  [Cascade] RF -> RF        R²: -0.5944
-  [Cascade] RF -> GBM       R²: -0.5615
-  [Cascade] RF -> MLP       R²: -0.2744
+  [Cascade] RF -> RF        R²: -0.6018
+  [Cascade] RF -> GBM       R²: -0.5597
+  [Cascade] RF -> MLP       R²: -0.1478
   [Cascade] GBM -> LR       R²:  0.1377
-  [Cascade] GBM -> RF       R²: -0.5505
-  [Cascade] GBM -> GBM      R²: -0.5717
-  [Cascade] GBM -> MLP      R²: -0.3245
+  [Cascade] GBM -> RF       R²: -0.5525
+  [Cascade] GBM -> GBM      R²: -0.5691
+  [Cascade] GBM -> MLP      R²: -0.1770
   [Cascade] MLP -> LR       R²:  0.1292
-  [Cascade] MLP -> RF       R²: -0.6046
-  [Cascade] MLP -> GBM      R²: -0.5637
-  [Cascade] MLP -> MLP      R²: -0.9265
-  >>> WINNER FOR M6_Fluid_z0: [Cascade] LR -> LR (R²: 0.1678)
-    [Completed in 139.72s]
+  [Cascade] MLP -> RF       R²: -0.6047
+  [Cascade] MLP -> GBM      R²: -0.5605
+  [Cascade] MLP -> MLP      R²: -0.5757
+  >>> WINNER FOR M6_Fluid_z0: [Direct] LR (R²: 0.1678)
+    [Completed in 138.72s]
 
->>> STEP 4/4: Architecture-Aware Global Optimization
+>>> STEP 4/5: Architecture-Aware Global Optimization
 
-Executing High-Resolution Routing-Aware Grids...
-    [Completed in 3.70s]
+--- HIGH-RESOLUTION ROUTING-AWARE GRIDS ---
+✓ Grid optimization complete.
+    [Completed in 3.61s]
+
+>>> STEP 5/5: RFEA Hardware Calibration
+
+======================================================================
+ ELECTROSTATIC KINETIC CALIBRATION vs. RFEA HARDWARE DATA
+======================================================================
+Detected Maximum Plasma Potential (V_max) : 175.68 V
+
+--- SPATIAL ENERGY BENCHMARKING (P = 0.5 mTorr) ---
+Location       : z = 2.00 cm
+Local V_p      : 59.65 V
+RFEA Hardware  : 87.00 eV
+1D Spatial Map : 116.03 eV
+Calibration    : 33.37% Variance
+----------------------------------------
+Location       : z = 10.00 cm
+Local V_p      : 24.64 V
+RFEA Hardware  : 46.00 eV
+1D Spatial Map : 151.04 eV
+Calibration    : 228.35% Variance
+----------------------------------------
+
+CONCLUSION:
+The divergence between the collisionless 1D electrostatic map
+and the physical RFEA sensor proves severe momentum destruction
+via Charge Exchange (CEX) between fast ions and neutral gas.
+    [Completed in 0.01s]
 
 ===========================================================================
- ALL STEPS COMPLETE. Visualizations available in /results/
+ ALL DATA/MODELS GENERATED. Launching Unified PIML Dashboard (predict_gui.py)...

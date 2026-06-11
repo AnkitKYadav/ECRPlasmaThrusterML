@@ -6,6 +6,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import numpy as np
 from scipy.interpolate import griddata
+import os
 
 COLORS = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd']
 MODELS = {
@@ -97,9 +98,11 @@ def plot_exit(df):
     plt.tight_layout(); plt.savefig('results/exit_performance_comparison.png', dpi=150); plt.close()
 
 def main():
-    print("Generating Visualizations...")
+    print("\n--- DATA VISUALIZATION MATRIX ---")
     df = pd.read_csv('dataset.csv')
+    os.makedirs('results', exist_ok=True)
     plot_base(df); plot_thrust(df); plot_heatmaps_and_corr(df); plot_exit(df)
+    print("✓ Matrices generated.")
 
 if __name__ == '__main__':
     main()

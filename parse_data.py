@@ -1,13 +1,7 @@
 """
 parse_data.py — Hexa-Pipeline Physics Extraction
-1. M1: Static Pressure (Bohm)
-2. M2: Naive Kinetic (Continuity Violation)
-3. M3: Mass-Conserved Kinetic (Geometric Anchor: z=0)
-4. M4: Dynamic Sonic Kinetic (Thermodynamic Anchor: Mach=1)
-5. M5: Dynamic Fluid Integration (Starts from Mach=1)
-6. M6: Mass-Conserved Fluid Integration (Starts from z=0)
+Extracts 1D spatial Langmuir data. Enforces 0.0425 m radius geometry.
 """
-
 import numpy as np
 import pandas as pd
 import os
@@ -18,7 +12,8 @@ except ImportError:
 
 e_C = 1.6e-19
 M_Ar = 6.68e-26
-Area = np.pi * (0.0735)**2
+R_CEPS = 0.0425  # Corrected hardware constraint
+AREA = np.pi * (R_CEPS)**2
 
 FILES = {
     0.20: 'data/2 mT.xlsx', 0.30: 'data/3mT.xlsx',
@@ -49,24 +44,23 @@ def compute_physics(df: pd.DataFrame) -> pd.DataFrame:
     df['Te_J'] = df['Te_eV'] * e_C
     df['P_e'] = df['ne_SI'] * df['Te_J']
 
-    # M1 & M2
     df['c_s'] = np.sqrt(df['Te_J'] / M_Ar)
-    df['Thrust_Bohm_mN'] = (df['P_e'] * Area) * 1e3
+    df['Thrust_Bohm_mN'] = (df['P_e'] * AREA) * 1e3
+    
     V_max = df['Vp_eV'].max()
     df['V_drop_naive'] = (V_max - df['Vp_eV']).clip(lower=0)
     v_ion_n = np.sqrt((df['Te_J'] + 2.0 * e_C * df['V_drop_naive']) / M_Ar)
-    df['Thrust_Kinetic_Naive_mN'] = (df['ne_SI'] * M_Ar * (v_ion_n**2) * Area) * 1e3
+    df['Thrust_Kinetic_Naive_mN'] = (df['ne_SI'] * M_Ar * (v_ion_n**2) * AREA) * 1e3
 
-    # M3 & M6 (Geometric Anchor: z=0)
     df['Thrust_MassConserved_mN'] = np.nan
     df['Thrust_Fluid_z0_mN'] = np.nan
     idx_0 = (df['z_cm'] - 0.0).abs().idxmin()
     z_0, ne_0, Te_0, Vp_0, Pe_0 = df.loc[idx_0, ['z_cm', 'ne_SI', 'Te_J', 'Vp_eV', 'P_e']]
     
-    print(f"\n[{p_val:.2f} mTorr] M3/M6 Geometric Anchor  : z = {z_0:>5.2f} cm | ne = {ne_0:.2e} m^-3 | Te = {Te_0/e_C:.2f} eV")
+    print(f"[{p_val:.2f} mTorr] M3/M6 Geometric Anchor  : z = {z_0:>5.2f} cm | ne = {ne_0:.2e} m^-3 | Te = {Te_0/e_C:.2f} eV")
 
     cs_0 = np.sqrt(Te_0 / M_Ar)
-    mdot_0 = ne_0 * M_Ar * cs_0 * Area
+    mdot_0 = ne_0 * M_Ar * cs_0 * AREA
     mask_0 = df['z_cm'] >= z_0
     
     V_drop_0 = (Vp_0 - df.loc[mask_0, 'Vp_eV']).clip(lower=0)
@@ -75,10 +69,9 @@ def compute_physics(df: pd.DataFrame) -> pd.DataFrame:
     
     df['dP_dz'] = np.gradient(df['P_e'], df['z_cm'] * 0.01)
     df_plume_0 = df[mask_0].copy()
-    add_thrust_0 = cumtrapz(-Area * df_plume_0['dP_dz'], df_plume_0['z_cm'] * 0.01, initial=0)
-    df.loc[mask_0, 'Thrust_Fluid_z0_mN'] = (Pe_0 * Area + add_thrust_0) * 1e3
+    add_thrust_0 = cumtrapz(-AREA * df_plume_0['dP_dz'], df_plume_0['z_cm'] * 0.01, initial=0)
+    df.loc[mask_0, 'Thrust_Fluid_z0_mN'] = (Pe_0 * AREA + add_thrust_0) * 1e3
 
-    # M4 & M5 (Thermodynamic Anchor: Mach=1)
     df['Thrust_DynamicSonic_mN'] = np.nan  
     df['Thrust_Fluid_Dyn_mN'] = np.nan
     df['Mach'] = np.sqrt(2.0 * e_C * df['V_drop_naive'] / M_Ar) / df['c_s']
@@ -90,7 +83,7 @@ def compute_physics(df: pd.DataFrame) -> pd.DataFrame:
         print(f"[{p_val:.2f} mTorr] M4/M5 Thermodynamic Anchor: z = {z_s:>5.2f} cm | ne = {ne_s:.2e} m^-3 | Te = {Te_s/e_C:.2f} eV | Local Mach = {M_s:.3f}")
         
         cs_s = np.sqrt(Te_s / M_Ar)
-        mdot_s = ne_s * M_Ar * cs_s * Area
+        mdot_s = ne_s * M_Ar * cs_s * AREA
         mask_s = df['z_cm'] >= z_s
         
         V_drop_s = (Vp_s - df.loc[mask_s, 'Vp_eV']).clip(lower=0)
@@ -98,8 +91,8 @@ def compute_physics(df: pd.DataFrame) -> pd.DataFrame:
         df.loc[mask_s, 'Thrust_DynamicSonic_mN'] = (mdot_s * v_ex_s) * 1e3
 
         df_plume_s = df[mask_s].copy()
-        add_thrust_s = cumtrapz(-Area * df_plume_s['dP_dz'], df_plume_s['z_cm'] * 0.01, initial=0)
-        df.loc[mask_s, 'Thrust_Fluid_Dyn_mN'] = (Pe_s * Area + add_thrust_s) * 1e3
+        add_thrust_s = cumtrapz(-AREA * df_plume_s['dP_dz'], df_plume_s['z_cm'] * 0.01, initial=0)
+        df.loc[mask_s, 'Thrust_Fluid_Dyn_mN'] = (Pe_s * AREA + add_thrust_s) * 1e3
 
     df['pressure_group'] = df['pressure_mTorr'].map({0.2:0, 0.3:1, 0.5:2, 0.75:3, 1.0:4})
     return df
@@ -107,14 +100,12 @@ def compute_physics(df: pd.DataFrame) -> pd.DataFrame:
 def main():
     os.makedirs('results', exist_ok=True)
     all_frames = []
-    print("Extracting 6 Physical Ground Truths...")
+    print("\n--- HEXA-PIPELINE PHYSICS EXTRACTION ---")
     for p, path in FILES.items():
-        try:
-            all_frames.append(compute_physics(parse_xlsx(path, p)))
-        except Exception as e:
-            print(f"Failed {p} mT: {e}")
+        try: all_frames.append(compute_physics(parse_xlsx(path, p)))
+        except Exception as e: print(f"Failed {p} mT: {e}")
     pd.concat(all_frames, ignore_index=True).to_csv('dataset.csv', index=False)
-    print("\n✓ dataset.csv generated.")
+    print("✓ dataset.csv generated.")
 
 if __name__ == '__main__':
     main()
